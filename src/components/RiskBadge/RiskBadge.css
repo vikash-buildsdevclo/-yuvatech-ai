@@ -1,0 +1,60 @@
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: var(--radius-full);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+.risk-badge-sm {
+  font-size: var(--text-2xs);
+  padding: 2px 8px;
+}
+
+.risk-badge-md {
+  font-size: var(--text-xs);
+  padding: 4px 10px;
+}
+
+.risk-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.risk-badge-safe,
+.risk-badge-low {
+  background: var(--status-safe-bg);
+  color: var(--status-safe);
+  border: 1px solid var(--status-safe-border);
+}
+.risk-badge-safe .risk-badge-dot,
+.risk-badge-low .risk-badge-dot {
+  background: var(--status-safe);
+}
+
+.risk-badge-warning,
+.risk-badge-medium,
+.risk-badge-moderate {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+  border: 1px solid var(--status-warning-border);
+}
+.risk-badge-warning .risk-badge-dot,
+.risk-badge-medium .risk-badge-dot,
+.risk-badge-moderate .risk-badge-dot {
+  background: var(--status-warning);
+}
+
+.risk-badge-critical,
+.risk-badge-high {
+  background: var(--status-critical-bg);
+  color: var(--status-critical);
+  border: 1px solid var(--status-critical-border);
+}
+.risk-badge-critical .risk-badge-dot,
+.risk-badge-high .risk-badge-dot {
+  background: var(--status-critical);
+}

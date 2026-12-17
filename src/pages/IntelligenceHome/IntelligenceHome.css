@@ -1,0 +1,325 @@
+/* IntelligenceHome Overview Styles */
+
+.home-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.home-filters-section {
+  margin-bottom: var(--space-2);
+}
+
+.home-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+
+.home-charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-6);
+  margin-top: var(--space-2);
+}
+
+/* All 28 States Section */
+.home-states-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.section-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.section-subtitle {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.states-table-card {
+  background: var(--surface-850);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  max-height: 520px;
+}
+
+.states-live-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-xs);
+}
+
+.states-live-table th {
+  background: var(--surface-900);
+  color: var(--text-tertiary);
+  font-weight: var(--weight-bold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: var(--space-3) var(--space-4);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid var(--glass-border);
+  white-space: nowrap;
+}
+
+.state-table-row td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.state-table-row:hover td {
+  background: var(--surface-800);
+  color: var(--text-primary);
+}
+
+.state-name-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.state-badge-code {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-md);
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--accent-purple-300);
+  font-weight: var(--weight-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  flex-shrink: 0;
+}
+
+.state-name-cell div {
+  display: flex;
+  flex-direction: column;
+}
+
+.state-name-cell strong {
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.state-name-cell small {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.table-progress-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 110px;
+}
+
+.util-number {
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  font-size: 11px;
+}
+
+.mini-progress-track {
+  width: 100%;
+  height: 4px;
+  background: var(--surface-700);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.mini-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.text-safe {
+  color: var(--status-safe);
+  font-weight: var(--weight-semibold);
+}
+
+.text-critical {
+  color: var(--status-critical);
+  font-weight: var(--weight-semibold);
+}
+
+.risk-score-pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+
+.risk-score-pill.crit {
+  background: var(--status-critical-bg);
+  color: var(--status-critical);
+  border: 1px solid var(--status-critical-border);
+}
+
+.risk-score-pill.warn {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+  border: 1px solid var(--status-warning-border);
+}
+
+.risk-score-pill.safe {
+  background: var(--status-safe-bg);
+  color: var(--status-safe);
+  border: 1px solid var(--status-safe-border);
+}
+
+.view-state-btn {
+  color: var(--cyan);
+  font-size: 11px;
+  padding: 4px 10px;
+}
+
+.view-state-btn:hover {
+  background: rgba(34, 211, 238, 0.1);
+  color: #fff;
+}
+
+@media (max-width: 1200px) {
+  .home-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-charts-grid {
+    grid-template-columns: 1fr;
+  }
+  .section-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+  .section-header-row .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .table-responsive {
+    max-height: 420px;
+  }
+}
+
+.demo-role-quick-bar {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  backdrop-filter: blur(12px);
+  border-radius: var(--radius-lg);
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  margin-bottom: var(--space-2);
+}
+
+.quick-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-live-badge {
+  font-size: 10px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #ef4444, #f97316);
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.quick-bar-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.quick-bar-label strong {
+  color: var(--text-primary);
+}
+
+.quick-bar-roles-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.quick-role-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-role-btn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.quick-role-btn.active {
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+}
+
+.role-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+

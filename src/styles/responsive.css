@@ -1,0 +1,1428 @@
+/* ============================================================
+   MPLADS INTELLIGENCE — Comprehensive Responsive Fixes
+   Covers: 1920px | 1440px | 1366px | 1024px | 768px |
+           430px | 390px | 375px | 320px
+   ============================================================ */
+
+/* ─── 0. BASE RESETS (all viewports) ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  min-width: 320px;
+}
+
+img, svg, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent any element from blowing out the viewport */
+.page-container {
+  overflow-x: hidden;
+}
+
+/* Recharts container fix — flex children must not overflow */
+.recharts-wrapper,
+.recharts-responsive-container {
+  min-width: 0 !important;
+}
+
+/* Chart parent containers must have min-width:0 to allow Recharts to resize */
+[class*="-chart-card"],
+[class*="-chart-wrap"],
+[class*="-chart-container"],
+.msg-chart-container,
+.fc-cost-chart-wrapper,
+.fc-horizon-chart-card,
+.home-charts-grid > *,
+.profile-charts-grid > * {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ─── 1. PAGE CONTAINER RESPONSIVE PADDING ─── */
+.page-container {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-8);
+}
+
+@media (max-width: 1280px) {
+  .page-container {
+    padding: var(--space-6) var(--space-6);
+  }
+}
+
+@media (max-width: 1024px) {
+  .page-container {
+    padding: var(--space-5) var(--space-5);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: var(--space-4) var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    padding: var(--space-3) var(--space-3);
+  }
+}
+
+@media (max-width: 375px) {
+  .page-container {
+    padding: var(--space-3) var(--space-2);
+  }
+}
+
+/* ─── 2. PAGE HEADER RESPONSIVE ─── */
+.page-header {
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.page-actions {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: var(--text-2xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .page-title {
+    font-size: var(--text-xl);
+  }
+  .page-subtitle {
+    font-size: var(--text-xs);
+  }
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .page-actions {
+    width: 100%;
+  }
+  .page-actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ─── 3. GLOBAL BUTTONS ─── */
+@media (max-width: 480px) {
+  .btn {
+    font-size: var(--text-xs);
+    padding: var(--space-2) var(--space-3);
+    gap: 6px;
+  }
+  .btn-sm {
+    font-size: 11px;
+    padding: var(--space-1) var(--space-2);
+  }
+}
+
+/* ─── 4. NAVBAR RESPONSIVE FIXES ─── */
+
+/* On mobile (<860px) — hamburger active, nav links hidden */
+@media (max-width: 860px) {
+  .navbar-container {
+    height: var(--nav-height-mobile);
+    padding: 0 var(--space-4);
+    gap: var(--space-2);
+  }
+  .navbar-navigation-bar {
+    display: none;
+  }
+  .navbar-hamburger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+  .navbar-search-wrapper {
+    display: none;
+  }
+  .navbar-profile-info {
+    display: none;
+  }
+  .navbar-ai-status-pill .ai-status-label {
+    display: none;
+  }
+  .navbar-ai-status-pill {
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-container {
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
+  }
+  .brand-sub {
+    display: none;
+  }
+  .brand-title {
+    font-size: var(--text-sm);
+  }
+  .brand-tag {
+    font-size: 9px;
+  }
+  .ai-sparkle-icon {
+    display: none;
+  }
+  .navbar-ai-status-pill {
+    padding: 4px 7px;
+  }
+  .navbar-ai-status-pill .ai-status-state {
+    font-size: 9px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .navbar-brand-text {
+    display: none;
+  }
+  .navbar-ai-status-pill {
+    display: none;
+  }
+}
+
+/* Profile dropdown: ensure it doesn't go off screen on mobile */
+@media (max-width: 480px) {
+  .profile-dropdown-menu {
+    width: calc(100vw - 32px);
+    right: -8px;
+    left: auto;
+  }
+}
+
+/* Mobile drawer full-width on very small screens */
+@media (max-width: 360px) {
+  .mobile-drawer-menu {
+    width: 100vw;
+    max-width: 100vw;
+  }
+}
+
+/* ─── 5. MODALS RESPONSIVE ─── */
+
+/* Base modal overlay padding */
+.modal-overlay {
+  padding: var(--space-4);
+  overflow-y: auto;
+  align-items: flex-start;
+}
+
+@media (min-width: 641px) {
+  .modal-overlay {
+    align-items: center;
+    padding: var(--space-6);
+  }
+}
+
+/* All modal sizes must clamp to viewport */
+.modal,
+.modal.modal-lg,
+.modal.modal-xl,
+.modal.modal-md {
+  width: 100%;
+  max-height: 90vh;
+  margin: auto;
+}
+
+.modal.modal-lg {
+  max-width: min(900px, calc(100vw - 32px));
+}
+
+.modal.modal-xl {
+  max-width: min(1100px, calc(100vw - 32px));
+}
+
+.modal {
+  max-width: min(640px, calc(100vw - 32px));
+}
+
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: var(--space-3);
+    align-items: flex-end;
+    padding-bottom: 0;
+  }
+  .modal,
+  .modal.modal-lg,
+  .modal.modal-xl,
+  .modal.modal-md {
+    max-height: 92vh;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .modal-header {
+    padding: var(--space-4) var(--space-4);
+  }
+  .modal-body {
+    padding: var(--space-4);
+  }
+  .modal-footer {
+    padding: var(--space-3) var(--space-4);
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+  .modal-footer .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 375px) {
+  .modal-title {
+    font-size: var(--text-base);
+  }
+}
+
+/* ─── 6. PROJECT DETAIL MODAL ─── */
+@media (max-width: 768px) {
+  .project-modal-wrapper {
+    max-height: 80vh;
+  }
+  .overview-kpis-grid,
+  .ai-risk-overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .work-photos-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .overview-kpis-grid,
+  .ai-risk-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .work-photos-grid {
+    grid-template-columns: 1fr;
+  }
+  .project-modal-hero {
+    flex-direction: column;
+  }
+  .hero-right {
+    align-items: flex-start;
+  }
+  .hero-project-title {
+    font-size: var(--text-base);
+  }
+}
+
+/* ─── 7. PROFILE MODAL ─── */
+@media (max-width: 768px) {
+  .profile-modal-container {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    max-height: none;
+    height: auto;
+  }
+  .profile-modal-nav {
+    border-right: none;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+  .profile-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-stats-row {
+    grid-template-columns: 1fr;
+  }
+  .profile-nav-btn {
+    padding: var(--space-2) var(--space-2);
+  }
+}
+
+/* ─── 8. NOTIFICATION DRAWER ─── */
+@media (max-width: 480px) {
+  .notification-drawer {
+    width: 100vw;
+    max-width: 100vw;
+  }
+  .drawer-header {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+@media (max-width: 375px) {
+  .btn-mark-read span {
+    display: none;
+  }
+}
+
+/* ─── 9. AI SYSTEM MODAL ─── */
+@media (max-width: 900px) {
+  .telemetry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .models-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .telemetry-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .analysis-runner-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .analysis-runner-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── 10. FILTER PANEL ─── */
+@media (max-width: 768px) {
+  .filter-panel-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .filter-selects-group {
+    flex-direction: column;
+  }
+  .filter-group {
+    width: 100%;
+    min-width: unset;
+  }
+  .filter-buttons-group {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-panel-wrapper {
+    padding: var(--space-3) var(--space-3);
+  }
+  .filter-buttons-group {
+    width: 100%;
+    justify-content: stretch;
+  }
+  .btn-apply-filters,
+  .btn-clear-all {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* ─── 11. SEARCH BAR ─── */
+@media (max-width: 480px) {
+  .search-bar {
+    width: 100%;
+  }
+  .search-bar input {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ─── 12. PROJECT CARDS GRID ─── */
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-search-row {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .projects-search-row .search-bar,
+  .projects-search-row > * {
+    width: 100%;
+  }
+  .projects-meta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+}
+
+/* ─── 13. INTELLIGENCE HOME ─── */
+@media (max-width: 1200px) {
+  .home-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .home-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* States live table responsive */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .states-live-table {
+    min-width: 700px;
+  }
+}
+
+/* ─── 14. STATES PAGE ─── */
+@media (max-width: 768px) {
+  .state-pills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+  .st-large-name {
+    font-size: var(--text-2xl);
+  }
+  .st-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .districts-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .district-filter-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .state-pills-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .st-kpi-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .map-risk-legend {
+    gap: var(--space-2);
+  }
+  .map-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 375px) {
+  .state-pills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── 15. GEO INTELLIGENCE MAP ─── */
+@media (max-width: 1024px) {
+  .map-states-hotspots-layer {
+    grid-template-columns: repeat(3, 1fr);
+    inset: 20px;
+    gap: var(--space-2);
+  }
+  .marker-popup-card {
+    width: calc(100% - 40px);
+    right: 20px;
+    left: 20px;
+    bottom: 20px;
+  }
+  .floating-analytics-panel {
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .map-view-wrapper {
+    min-height: 480px;
+  }
+  .india-gis-map-canvas {
+    height: 480px;
+  }
+  .map-states-hotspots-layer {
+    grid-template-columns: repeat(2, 1fr);
+    inset: 15px;
+  }
+  .floating-analytics-panel {
+    top: 12px;
+    left: 12px;
+    min-width: 180px;
+    padding: var(--space-3);
+  }
+  .map-overlay-legend {
+    top: 12px;
+    right: 12px;
+    padding: 4px 8px;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 200px;
+  }
+  .legend-chip {
+    font-size: 9px;
+  }
+  .geo-dropdowns-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .map-view-wrapper {
+    min-height: 400px;
+  }
+  .india-gis-map-canvas {
+    height: 400px;
+  }
+  .map-states-hotspots-layer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .floating-analytics-panel {
+    display: none;
+  }
+  .map-overlay-legend {
+    display: none;
+  }
+  .marker-popup-card {
+    width: calc(100% - 24px);
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+  .geo-dropdowns-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .india-gis-map-canvas {
+    height: 360px;
+  }
+  .map-states-hotspots-layer {
+    gap: 4px;
+    inset: 10px;
+  }
+  .state-map-tile {
+    padding: var(--space-2);
+  }
+  .st-name {
+    font-size: 10px;
+  }
+  .st-tile-meta {
+    font-size: 9px;
+  }
+  .popup-title {
+    font-size: var(--text-sm);
+  }
+  .popup-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Geo filter panel */
+@media (max-width: 480px) {
+  .geo-filter-panel {
+    padding: var(--space-3);
+  }
+}
+
+/* Geo Add Modal form */
+@media (max-width: 640px) {
+  .form-grid-2,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── 16. AI COPILOT PAGE ─── */
+.copilot-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-6);
+  height: calc(100vh - var(--nav-height) - 180px);
+  min-height: 500px;
+}
+
+@media (max-width: 1024px) {
+  .copilot-layout-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: auto;
+  }
+  .copilot-chat-card {
+    min-height: 500px;
+  }
+  .chat-messages-area {
+    max-height: 480px;
+  }
+}
+
+@media (max-width: 860px) {
+  .copilot-layout-grid {
+    height: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .copilot-chat-card {
+    min-height: 400px;
+  }
+  .chat-messages-area {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+  .chat-msg-row {
+    max-width: 100%;
+  }
+  .msg-bubble-content {
+    padding: var(--space-3) var(--space-3);
+  }
+  .chat-input-wrapper {
+    padding: var(--space-3);
+  }
+  .msg-telemetry-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .msg-telemetry-strip {
+    grid-template-columns: 1fr;
+  }
+  .suggested-prompt-btn {
+    font-size: 11px;
+  }
+  .chat-input-field {
+    font-size: var(--text-xs);
+  }
+  .msg-chart-container {
+    overflow-x: auto;
+  }
+  .ai-thinking-indicator {
+    font-size: 11px;
+    padding: var(--space-2) var(--space-3);
+  }
+  .ai-thinking-indicator span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* ─── 17. FRAUD INTELLIGENCE ─── */
+@media (max-width: 1200px) {
+  .category-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .fin-cost-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .radar-summary-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dup-split-projects {
+    grid-template-columns: 1fr;
+  }
+  .dup-vs-bridge {
+    display: none;
+  }
+  .dup-matrix-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .network-stage-columns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .category-cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fraud-hero-banner {
+    padding: var(--space-5);
+  }
+  .fraud-hero-header {
+    flex-direction: column;
+  }
+  .dup-matrix-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .network-stage-columns {
+    grid-template-columns: 1fr;
+  }
+  .network-visual-canvas {
+    padding: var(--space-4);
+    min-height: 360px;
+  }
+  .fin-cost-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .fin-cost-summary {
+    grid-template-columns: 1fr;
+  }
+  .radar-summary-strip {
+    grid-template-columns: 1fr;
+  }
+  .dup-matrix-grid {
+    grid-template-columns: 1fr;
+  }
+  .category-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .fraud-module-nav {
+    gap: var(--space-1);
+  }
+  .fraud-nav-tab {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+  }
+}
+
+/* Radar table — horizontal scroll */
+.radar-table-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .radar-table {
+    min-width: 600px;
+  }
+}
+
+/* ─── 18. DATA HUB ─── */
+@media (max-width: 1024px) {
+  .dh-main-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dh-hero-card {
+    flex-direction: column;
+  }
+  .dh-hero-left {
+    min-width: unset;
+    width: 100%;
+  }
+  .dh-quality-card {
+    width: 100%;
+    min-width: unset;
+  }
+  .dh-telemetry-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dh-summary-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dh-results-metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dh-format-buttons {
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 480px) {
+  .dh-telemetry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dh-summary-stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dh-results-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .dh-active-file-strip {
+    flex-direction: column;
+    gap: var(--space-3);
+    align-items: flex-start;
+  }
+  .dh-chips-list {
+    gap: var(--space-1);
+  }
+  .dh-cat-btn {
+    padding: var(--space-1) var(--space-3);
+    font-size: 11px;
+  }
+}
+
+/* Forms in DataHub / GeoIntelligence modals */
+@media (max-width: 640px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .form-field input,
+  .form-field select,
+  .form-field textarea {
+    font-size: var(--text-sm);
+  }
+}
+
+/* ─── 19. REPORT CENTER ─── */
+.report-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .report-table-wrapper table {
+    min-width: 650px;
+  }
+}
+
+/* ─── 20. COMPLIANCE PAGE ─── */
+.compliance-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .compliance-table-wrap table {
+    min-width: 600px;
+  }
+}
+
+/* ─── 21. AI RISK LAB ─── */
+@media (max-width: 1024px) {
+  .risk-hero-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+  .risk-telemetry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .risk-score-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .anomaly-metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .risk-tabs-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .risk-nav-buttons {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .risk-nav-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .risk-hero-scanner {
+    padding: var(--space-5);
+  }
+  .risk-hero-title {
+    font-size: var(--text-2xl);
+  }
+  .radial-meter-container {
+    width: 160px;
+    height: 160px;
+  }
+  .radial-score-value {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .risk-telemetry-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .anomaly-metrics-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .insights-grid {
+    grid-template-columns: 1fr;
+  }
+  .anomaly-quick-actions {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .risk-telemetry-grid {
+    grid-template-columns: 1fr;
+  }
+  .anomaly-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+  .risk-hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .run-ai-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .analysis-stages-stepper {
+    gap: 4px;
+  }
+  .step-dot-chip {
+    font-size: 10px;
+    padding: 3px 7px;
+  }
+}
+
+/* ─── 22. MP INTELLIGENCE / MP PROFILE ─── */
+@media (max-width: 1200px) {
+  .profile-metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .district-cards-grid,
+  .benchmark-comparison-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .profile-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .profile-header-scores {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+  .score-box {
+    min-width: 140px;
+    flex: 1;
+  }
+  .profile-charts-grid,
+  .profile-dual-columns {
+    grid-template-columns: 1fr;
+  }
+  .profile-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-header-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .district-cards-grid,
+  .benchmark-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+  .mp-projects-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .mp-projects-table {
+    min-width: 700px;
+  }
+  .projects-tab-controls {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+  .projects-search-box {
+    width: 100%;
+  }
+  .projects-search-box input {
+    min-width: unset;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .profile-header-badges {
+    flex-wrap: wrap;
+  }
+  .profile-name {
+    font-size: var(--text-xl);
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-metrics-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .profile-header-scores {
+    flex-direction: column;
+  }
+  .score-box {
+    width: 100%;
+    min-width: unset;
+  }
+  .works-status-cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .profile-avatar-large {
+    width: 70px;
+    height: 70px;
+    font-size: var(--text-2xl);
+  }
+}
+
+/* ─── 23. COMPARE PAGE ─── */
+@media (max-width: 1200px) {
+  .metrics-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ai-bullets-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .compare-selection-card {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .compare-vs-orb-wrapper {
+    height: 40px;
+  }
+  .metrics-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .perf-rings-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+  .heatmap-comparison {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .heatmap-vs-divider {
+    padding: var(--space-2) 0;
+  }
+  .ai-bullets-grid {
+    grid-template-columns: 1fr;
+  }
+  .compare-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .metrics-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .heatmap-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .compare-mode-switch {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .mode-btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .custom-dropdown-container {
+    max-width: 100%;
+    width: 100%;
+  }
+  .compare-dropdown-menu {
+    width: 100%;
+    left: 0;
+    right: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .perf-rings-section {
+    overflow-x: auto;
+  }
+  .comparison-rings-panel {
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+}
+
+/* ─── 24. PROJECT FUTURECAST ─── */
+@media (max-width: 1024px) {
+  .fc-cost-grid {
+    grid-template-columns: 1fr;
+  }
+  .fc-horizon-steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .futurecast-hero-header {
+    flex-direction: column;
+  }
+  .futurecast-telemetry-badge-group {
+    width: 100%;
+  }
+  .futurecast-badge-card {
+    flex: 1;
+    min-width: 100px;
+  }
+  .futurecast-title {
+    font-size: var(--text-xl);
+  }
+  .prediction-flow-row {
+    overflow-x: auto;
+    padding-bottom: var(--space-3);
+  }
+  .flow-step-card {
+    min-width: 160px;
+  }
+  .fc-delay-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fc-milestone-stages {
+    grid-template-columns: 1fr;
+  }
+  .fc-horizon-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .futurecast-module-tabs {
+    gap: 4px;
+  }
+  .fc-tab-btn {
+    padding: var(--space-2) var(--space-3);
+    font-size: 11px;
+    gap: 4px;
+  }
+  .fc-delay-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  .fc-delay-top {
+    flex-direction: column;
+  }
+  .fc-ew-action-box {
+    flex-direction: column;
+  }
+  .fc-ew-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ─── 25. COMPLAINT CENTER ─── */
+.complaint-table-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+  .complaint-table-wrapper table {
+    min-width: 600px;
+  }
+}
+
+/* ─── 26. FOOTER ─── */
+@media (max-width: 900px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  .footer-container {
+    padding: var(--space-8) var(--space-5) var(--space-5);
+    margin-top: var(--space-8);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-links-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+  .footer-bottom-left {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-links-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .footer-container {
+    padding: var(--space-6) var(--space-4) var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .footer-brand-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ─── 27. EXPORT BUTTON ─── */
+@media (max-width: 480px) {
+  .export-btn-wrapper {
+    width: 100%;
+  }
+  .export-btn-wrapper .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ─── 28. EMPTY STATE ─── */
+@media (max-width: 480px) {
+  .empty-state {
+    padding: var(--space-8) var(--space-4);
+  }
+  .empty-state-icon {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+/* ─── 29. RISK BADGE ─── */
+@media (max-width: 480px) {
+  .risk-badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}
+
+/* ─── 30. CARD COMPONENTS ─── */
+@media (max-width: 480px) {
+  .project-card {
+    padding: var(--space-4);
+  }
+}
+
+/* ─── 31. TOAST NOTIFICATIONS ─── */
+@media (max-width: 480px) {
+  .toast-container {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: var(--space-4);
+    width: auto;
+  }
+}
+
+/* ─── 32. SCROLLBAR HIDING FOR HORIZONTAL SCROLL CONTAINERS ─── */
+.nav-links-scroll-container::-webkit-scrollbar,
+.mobile-nav-list::-webkit-scrollbar,
+.drawer-filters::-webkit-scrollbar,
+.fraud-module-nav::-webkit-scrollbar,
+.futurecast-module-tabs::-webkit-scrollbar,
+.prediction-flow-row::-webkit-scrollbar,
+.project-modal-tabs::-webkit-scrollbar,
+.profile-tabs-bar::-webkit-scrollbar,
+.network-scenarios-selector::-webkit-scrollbar,
+.chat-messages-area::-webkit-scrollbar {
+  display: none;
+  height: 0;
+}
+
+.nav-links-scroll-container,
+.mobile-nav-list,
+.drawer-filters,
+.fraud-module-nav,
+.futurecast-module-tabs,
+.prediction-flow-row,
+.project-modal-tabs,
+.profile-tabs-bar,
+.network-scenarios-selector {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* ─── 33. TOUCH-FRIENDLY INTERACTIONS ─── */
+@media (hover: none) and (pointer: coarse) {
+  .btn,
+  .nav-bar-link,
+  .mobile-nav-item,
+  .dropdown-item,
+  .filter-chip,
+  .state-selection-pill,
+  .state-map-tile,
+  .project-geo-marker {
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(124, 77, 255, 0.2);
+  }
+
+  /* Prevent hover transforms on touch devices that cause layout shift */
+  .state-selection-pill:hover,
+  .district-card:hover,
+  .district-detail-card:hover,
+  .fc-delay-card:hover,
+  .anomaly-card:hover,
+  .ai-insight-card:hover,
+  .risk-stat-tile:hover,
+  .category-card-tile:hover,
+  .metric-compare-card:hover {
+    transform: none;
+  }
+}
+
+/* ─── 34. PRINT / HIGH CONTRAST ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

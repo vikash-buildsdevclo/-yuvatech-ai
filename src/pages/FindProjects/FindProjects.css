@@ -1,0 +1,52 @@
+/* FindProjects */
+.find-projects-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.projects-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.projects-search-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.projects-search-row .search-bar {
+  max-width: none;
+  flex: 1;
+}
+
+.projects-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  padding: 0 var(--space-2);
+}
+
+.state-badge-active {
+  background: rgba(124, 77, 255, 0.15);
+  color: var(--accent-purple-300);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(124, 77, 255, 0.3);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .projects-search-row {
+    flex-direction: column;
+  }
+}

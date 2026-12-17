@@ -1,0 +1,175 @@
+/* ProjectCard */
+
+.project-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: var(--transition-all);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--project-status-color, var(--accent-purple));
+  opacity: 0.6;
+  transition: opacity var(--duration-normal) ease;
+}
+
+.project-card:hover {
+  border-color: var(--glass-border-light);
+  box-shadow: var(--shadow-md);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card.status-completed { --project-status-color: var(--status-safe); }
+.project-card.status-in-progress { --project-status-color: var(--accent-purple); }
+.project-card.status-pending { --project-status-color: var(--status-warning); }
+.project-card.status-delayed { --project-status-color: var(--status-critical); }
+.project-card.status-sanctioned { --project-status-color: var(--cyan); }
+
+.project-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.project-card-id {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-wide);
+}
+
+.project-card-name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-snug);
+  margin-top: var(--space-1);
+}
+
+.project-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.project-card-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.project-card-meta-item svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.project-card-financials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.project-card-financial {
+  padding: var(--space-3);
+  background: var(--surface-750);
+  border-radius: var(--radius-md);
+}
+
+.project-card-financial-label {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  margin-bottom: var(--space-1);
+}
+
+.project-card-financial-value {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.project-card-progress {
+  margin-bottom: var(--space-4);
+}
+
+.project-card-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.project-card-progress-label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.project-card-progress-value {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.project-card-progress-bar {
+  height: 4px;
+  background: var(--surface-600);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.project-card-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--project-status-color, var(--accent-purple));
+  transition: width 1s var(--ease-out-expo);
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--glass-border);
+}
+
+.project-card-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: var(--accent-purple-300);
+  background: var(--accent-purple-subtle);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+
+.project-card-btn:hover {
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+}

@@ -1,0 +1,347 @@
+/* ============================================
+   MPLADS INTELLIGENCE — District & State Intelligence CSS
+   ============================================ */
+
+.states-intelligence-page {
+  animation: fadeIn 0.3s var(--ease-out-expo);
+}
+
+.national-map-card {
+  background: var(--surface-800);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.map-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.map-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.map-risk-legend {
+  display: flex;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  flex-wrap: wrap;
+}
+
+.legend-dot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot-safe {
+  color: var(--status-safe);
+}
+
+.dot-warning {
+  color: var(--status-warning);
+}
+
+.dot-high {
+  color: #fb923c;
+}
+
+.dot-critical {
+  color: var(--status-critical);
+}
+
+/* State pills interactive grid */
+.state-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+}
+
+.state-selection-pill {
+  background: var(--surface-750);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  cursor: pointer;
+  transition: var(--transition-all);
+  outline: none;
+}
+
+.state-selection-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.state-selection-pill.active {
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.05);
+  box-shadow: 0 0 0 2px var(--cyan-glow);
+}
+
+.st-pill-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+.st-code {
+  font-size: var(--text-2xs);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.st-risk-tag {
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.risk-pill-low .st-risk-tag {
+  color: var(--status-safe);
+}
+.risk-pill-mod .st-risk-tag {
+  color: var(--status-warning);
+}
+.risk-pill-high .st-risk-tag {
+  color: #fb923c;
+}
+.risk-pill-crit .st-risk-tag {
+  color: var(--status-critical);
+}
+
+.st-name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.st-stat-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+}
+
+/* State drilldown layout */
+.state-drilldown-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.state-summary-banner {
+  background: linear-gradient(135deg, rgba(30, 30, 36, 0.8), rgba(22, 22, 26, 0.95));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+
+.st-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.st-large-name {
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.st-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+
+.st-kpi-tile {
+  background: var(--surface-750);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+}
+
+.st-kpi-k {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.st-kpi-v {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+/* District Intelligence Section */
+.district-intelligence-section {
+  background: var(--surface-800);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+
+.district-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.district-filter-chips {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cat-chip {
+  background: var(--surface-750);
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+
+.cat-chip:hover {
+  background: var(--surface-700);
+  color: var(--text-primary);
+}
+
+.cat-chip.active {
+  background: var(--accent-purple-subtle);
+  color: var(--accent-purple-300);
+  border-color: var(--accent-purple);
+}
+
+/* District Cards Grid */
+.districts-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.district-card {
+  background: var(--surface-750);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: var(--transition-all);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.district-card:hover {
+  border-color: var(--glass-border-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  background: var(--surface-700);
+}
+
+.dist-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.dist-name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-top: 4px;
+}
+
+.dist-id {
+  font-size: var(--text-2xs);
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
+
+.dist-scores-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-end;
+}
+
+.dist-score-pill {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.score-perf {
+  background: rgba(52, 211, 153, 0.1);
+  color: var(--status-safe);
+}
+
+.score-risk {
+  background: rgba(244, 114, 114, 0.1);
+  color: var(--status-critical);
+}
+
+.dist-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  background: var(--surface-800);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+}
+
+.dist-stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.dist-stat-k {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.dist-stat-v {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.dist-action-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--cyan);
+  font-weight: var(--weight-semibold);
+  border-top: 1px solid var(--glass-border);
+  padding-top: var(--space-2);
+}
+

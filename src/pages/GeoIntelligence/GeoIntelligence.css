@@ -1,0 +1,1146 @@
+/* ============================================
+   MPLADS INTELLIGENCE — Geo Intelligence Map CSS
+   3-Tier Architecture: Country -> State -> District
+   ============================================ */
+
+.geo-intelligence-page {
+  animation: fadeIn 0.3s var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* FLOATING TOAST */
+.geo-floating-toast {
+  position: fixed;
+  top: 90px;
+  right: 30px;
+  z-index: 2000;
+  background: var(--cyan);
+  color: #000;
+  padding: 10px 18px;
+  border-radius: var(--radius-lg);
+  font-weight: bold;
+  font-size: var(--text-xs);
+  box-shadow: var(--shadow-xl);
+  animation: slideInRight 0.3s var(--ease-out-expo);
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(50px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* ============================================
+   3-LEVEL MAP NAVIGATION SWITCHER & BREADCRUMBS
+   ============================================ */
+.geo-navigation-card {
+  background: var(--surface-850);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  box-shadow: var(--shadow-md);
+}
+
+.geo-level-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  background: var(--surface-900);
+  padding: 5px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+}
+
+.geo-level-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.geo-level-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.geo-level-tab.active {
+  background: var(--surface-700);
+  border: 1px solid rgba(59, 130, 246, 0.45);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.geo-level-tab .tab-pill {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-tertiary);
+  font-weight: bold;
+}
+
+.geo-level-tab .tab-pill.highlight {
+  background: rgba(34, 211, 238, 0.2);
+  color: var(--cyan);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+/* BREADCRUMBS BAR */
+.geo-breadcrumbs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.geo-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.crumb-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.crumb-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+.crumb-btn.active {
+  background: rgba(124, 77, 255, 0.15);
+  border-color: rgba(124, 77, 255, 0.35);
+  color: var(--accent-purple-300);
+  font-weight: bold;
+}
+
+.crumb-arrow {
+  color: var(--text-muted);
+}
+
+.geo-reset-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-tertiary);
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-colors);
+}
+
+.geo-reset-btn:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.3);
+  color: #f87171;
+}
+
+/* ============================================
+   FILTER PANEL
+   ============================================ */
+.geo-filter-panel {
+  background: var(--surface-800);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.geo-search-box {
+  position: relative;
+  width: 100%;
+}
+
+.geo-search-box .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.geo-search-box input {
+  width: 100%;
+  background: var(--surface-900);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 10px 14px 10px 42px;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  outline: none;
+  transition: var(--transition-all);
+}
+
+.geo-search-box input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+}
+
+.geo-dropdowns-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+.geo-filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.geo-filter-group label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: var(--weight-bold);
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.geo-filter-group select {
+  background: var(--surface-900);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: 9px 12px;
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  outline: none;
+  cursor: pointer;
+  transition: var(--transition-colors), border-color var(--duration-fast);
+}
+
+.geo-filter-group select:focus,
+.geo-filter-group select:hover {
+  border-color: var(--accent-purple);
+}
+
+/* ============================================
+   MAP VIEW CONTAINER & CANVAS
+   ============================================ */
+.map-view-wrapper {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  min-height: 700px;
+  max-height: 700px;
+  background: #090d16;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+  isolation: isolate;
+}
+
+/* FLOATING ANALYTICS HUD */
+.floating-analytics-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 500;
+  background: rgba(15, 23, 42, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-3) var(--space-4);
+  min-width: 270px;
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--cyan);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: var(--space-2);
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.p-cell {
+  display: flex;
+  flex-direction: column;
+  background: rgba(30, 41, 59, 0.6);
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+}
+
+.p-k {
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: bold;
+}
+
+.p-v {
+  font-size: var(--text-md);
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-top: 1px;
+}
+
+/* MAP OVERLAY LEGEND */
+.map-overlay-legend {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 15;
+  display: flex;
+  gap: var(--space-2);
+  background: rgba(15, 23, 42, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+}
+
+.legend-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: bold;
+  color: var(--text-secondary);
+}
+
+.legend-chip .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.legend-safe .dot { background: #10b981; }
+.legend-mod .dot { background: #eab308; }
+.legend-high .dot { background: #f97316; }
+.legend-crit .dot { background: #ef4444; }
+
+/* CURRENT LEVEL BADGE */
+.map-current-level-badge {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.95);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--cyan);
+  border-radius: var(--radius-full);
+  padding: 6px 16px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+  white-space: nowrap;
+}
+
+.live-ping {
+  color: var(--cyan);
+  animation: radar-ping 1.5s infinite;
+}
+
+@keyframes radar-ping {
+  0% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: 0.4; transform: scale(0.9); }
+}
+
+/* INDIA GIS MAP CANVAS */
+.india-gis-map-canvas {
+  position: relative;
+  width: 100%;
+  height: 640px;
+  background: radial-gradient(circle at center, #111827 0%, #030712 100%);
+  overflow: hidden;
+}
+
+.gis-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* RADAR SWEEP ANIMATION */
+.gis-radar-sweep {
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(34, 211, 238, 0) 0deg, rgba(34, 211, 238, 0.06) 60deg, transparent 65deg);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: radar-spin 12s linear infinite;
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================
+   LEVEL 1: STATE TILES (NATIONAL OVERVIEW)
+   ============================================================ */
+.map-states-hotspots-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  z-index: 5;
+}
+
+.state-map-tile {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  background: rgba(22, 27, 44, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border-light);
+  border-radius: var(--radius-lg);
+  padding: 10px 12px;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+
+.state-map-tile:hover {
+  transform: translate(-50%, -55%) scale(1.05);
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.4);
+  background: rgba(30, 41, 59, 0.96);
+  z-index: 20;
+}
+
+.state-map-tile.active {
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.5);
+  background: rgba(6, 182, 212, 0.18);
+}
+
+.st-tile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.st-name {
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.st-risk-pill {
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.risk-low .st-risk-pill { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.risk-moderate .st-risk-pill { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+.risk-high .st-risk-pill { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+.risk-critical .st-risk-pill { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+.st-tile-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 4px;
+}
+
+.st-tile-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: bold;
+  color: var(--cyan);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   LEVEL 2: DISTRICT NODES (STATE OVERVIEW)
+   ============================================================ */
+.map-districts-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  z-index: 8;
+}
+
+.district-node-card {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 170px;
+  background: rgba(17, 24, 39, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(124, 77, 255, 0.4);
+  border-radius: var(--radius-lg);
+  padding: 10px 12px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.district-node-card:hover {
+  transform: translate(-50%, -55%) scale(1.08);
+  border-color: var(--cyan);
+  box-shadow: 0 0 24px var(--accent-purple-glow);
+  z-index: 20;
+}
+
+.district-node-card.node-critical {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+.dist-node-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+}
+
+.dist-node-badge svg {
+  color: var(--cyan);
+}
+
+.dist-node-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 4px;
+}
+
+.dist-alert-tag {
+  font-size: 8px;
+  font-weight: bold;
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.dist-node-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: bold;
+  color: var(--accent-purple-300);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   LEVEL 3: GPS PROJECT MARKERS (DISTRICT OVERVIEW)
+   ============================================================ */
+.map-project-markers-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.project-geo-marker {
+  position: absolute;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  transition: transform 0.2s ease;
+}
+
+.project-geo-marker:hover {
+  transform: translate(-50%, -105%) scale(1.3);
+  z-index: 25;
+}
+
+.project-geo-marker.active-pin {
+  transform: translate(-50%, -110%) scale(1.4);
+  z-index: 30;
+}
+
+.pin-icon {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+}
+
+.marker-green .pin-icon { color: #10b981; }
+.marker-yellow .pin-icon { color: #eab308; }
+.marker-orange .pin-icon { color: #f97316; }
+.marker-red .pin-icon { color: #ef4444; }
+
+.pin-label {
+  font-size: 9px;
+  font-weight: bold;
+  background: rgba(15, 23, 42, 0.95);
+  color: var(--text-primary);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  white-space: nowrap;
+  margin-top: 2px;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* PROXIMITY RADAR RING (1.2 KM DUPLICATE WORK RADAR) */
+.proximity-radar-ring {
+  position: absolute;
+  top: -12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px dashed rgba(239, 68, 68, 0.7);
+  background: rgba(239, 68, 68, 0.12);
+  pointer-events: none;
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0.1; }
+}
+
+/* ZOOM CONTROLS */
+.map-zoom-controls {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  padding: 6px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+}
+
+.map-zoom-btn {
+  width: 32px;
+  height: 32px;
+  background: var(--surface-700);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: var(--transition-all);
+}
+
+.map-zoom-btn:hover {
+  background: var(--cyan);
+  color: #000;
+}
+
+/* POPUP CARD */
+.marker-popup-card {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  z-index: 30;
+  width: 420px;
+  background: var(--surface-800);
+  border: 1px solid var(--cyan);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.25);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.popup-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.popup-title {
+  font-size: var(--text-md);
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+.popup-location-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.popup-close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.popup-coords-bar {
+  display: flex;
+  gap: var(--space-3);
+  background: var(--surface-900);
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  font-size: 10px;
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+}
+
+.geo-tag-verified {
+  color: #34d399;
+  font-weight: bold;
+}
+
+.proximity-alert-box {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  padding: 10px;
+  border-radius: var(--radius-md);
+}
+
+.alert-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: bold;
+  color: #f87171;
+}
+
+.alert-body {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.popup-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  background: var(--surface-900);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+}
+
+.popup-stats-grid div {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-stats-grid .k {
+  font-size: 9px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.popup-stats-grid .v {
+  font-size: var(--text-xs);
+  font-weight: bold;
+  color: var(--text-primary);
+  margin-top: 1px;
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ============================================
+   RESPONSIVE QUERIES
+   ============================================ */
+@media (max-width: 1024px) {
+  .geo-dropdowns-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .marker-popup-card {
+    width: calc(100% - 40px);
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .geo-level-tabs {
+    grid-template-columns: 1fr;
+  }
+  .floating-analytics-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    margin: 10px;
+    width: auto;
+  }
+  .map-overlay-legend {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 10px;
+    width: fit-content;
+  }
+  .map-layer-switcher {
+    top: auto;
+    bottom: 70px;
+    right: 15px;
+  }
+}
+
+/* ============================================
+   GOOGLE MAPS STYLE CATEGORY CHIP CAROUSEL
+   ============================================ */
+.geo-category-chips-container {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  background: var(--surface-850);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: 8px 14px;
+  overflow: hidden;
+}
+
+.chips-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--cyan);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.geo-category-chips-scroll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: thin;
+}
+
+.geo-category-chips-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.geo-category-chips-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+
+.category-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+  background: var(--surface-900);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.category-chip-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.category-chip-btn.active {
+  background: linear-gradient(135deg, rgba(124, 77, 255, 0.3), rgba(34, 211, 238, 0.25));
+  border-color: var(--cyan);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
+}
+
+/* ============================================
+   REAL LEAFLET MAP ELEMENT & CONTROLS
+   ============================================ */
+.leaflet-map-element {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100% !important;
+  height: 100% !important;
+  background: #0f172a;
+  z-index: 1;
+}
+
+.leaflet-container {
+  font-family: inherit !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* LAYER SWITCHER (Political / Satellite / Dark) */
+.map-layer-switcher {
+  position: absolute;
+  top: 68px;
+  right: 20px;
+  z-index: 500;
+  display: flex;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  padding: 5px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+}
+
+.layer-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: bold;
+  padding: 6px 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out-quart);
+}
+
+.layer-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.layer-btn.active {
+  background: var(--cyan);
+  color: #000;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.4);
+}
+
+/* SELECTION BANNER */
+.map-selection-banner {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  background: rgba(234, 179, 8, 0.95);
+  color: #000;
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.4);
+  animation: radar-ping 2s infinite;
+}
+
+/* LEAFLET STATE HUB MARKER (Country level) */
+.leaflet-state-icon-wrap {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-state-hub {
+  background: rgba(15, 23, 42, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid var(--glass-border-light);
+  border-radius: var(--radius-lg);
+  padding: 8px 12px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.leaflet-state-hub:hover {
+  transform: scale(1.08) translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  background: rgba(30, 41, 59, 0.98);
+}
+
+.state-hub-badge {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.hub-pill {
+  font-size: 8px;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.leaflet-state-hub.risk-low .hub-pill { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+.leaflet-state-hub.risk-moderate .hub-pill { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+.leaflet-state-hub.risk-high .hub-pill { background: rgba(249, 115, 22, 0.2); color: #fb923c; }
+.leaflet-state-hub.risk-critical .hub-pill { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+.state-hub-stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--text-tertiary);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 3px;
+}
+
+/* LEAFLET CUSTOM PROJECT PIN (State & District levels) */
+.custom-leaflet-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-custom-project-pin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.leaflet-custom-project-pin:hover {
+  transform: scale(1.2) translateY(-4px);
+  z-index: 50;
+}
+
+.leaflet-custom-project-pin.selected {
+  transform: scale(1.3) translateY(-6px);
+  z-index: 60;
+}
+
+.pin-marker-head {
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.pin-safe .pin-marker-head { background: #10b981; }
+.pin-high .pin-marker-head { background: #f97316; }
+.pin-critical .pin-marker-head {
+  background: #ef4444;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.8);
+}
+
+.pin-dot {
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.pin-name-badge {
+  font-size: 9px;
+  font-weight: bold;
+  background: rgba(15, 23, 42, 0.95);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--glass-border);
+  margin-top: 4px;
+  white-space: nowrap;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+

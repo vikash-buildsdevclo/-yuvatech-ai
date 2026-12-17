@@ -1,0 +1,305 @@
+/* ============================================
+   MPLADS INTELLIGENCE — Compliance Center CSS
+   ============================================ */
+
+.compliance-page {
+  animation: fadeIn 0.3s var(--ease-out-expo);
+}
+
+.compliance-hero-card {
+  background: linear-gradient(135deg, rgba(26, 26, 31, 0.9), rgba(17, 17, 20, 0.95));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.compliance-hero-left {
+  flex: 1;
+  min-width: 320px;
+}
+
+.compliance-tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-2xs);
+  color: var(--status-safe);
+  background: var(--status-safe-bg);
+  border: 1px solid var(--status-safe-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  margin-bottom: var(--space-2);
+}
+
+.compliance-hero-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  letter-spacing: var(--tracking-tight);
+}
+
+.compliance-hero-sub {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-1);
+  max-width: 640px;
+  line-height: var(--leading-normal);
+}
+
+.compliance-status-quad {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+.quad-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-750);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+}
+
+.compliance-gauge-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-800);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  min-width: 200px;
+}
+
+.compliance-gauge-circle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.compliance-score-val {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.compliance-score-val span {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--status-safe);
+}
+
+.compliance-score-val small {
+  font-size: 8px;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  font-weight: bold;
+}
+
+.compliance-score-note {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  margin-top: var(--space-2);
+  text-align: center;
+}
+
+/* Checks grid */
+.compliance-checks-section {
+  margin-bottom: var(--space-8);
+}
+
+.section-title {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  margin-bottom: var(--space-4);
+}
+
+.compliance-checks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4);
+}
+
+.compliance-check-card {
+  background: var(--surface-800);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+
+.compliance-check-card:hover {
+  border-color: var(--glass-border-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.compliance-check-card.active {
+  border-color: var(--accent-purple);
+  background: rgba(124, 77, 255, 0.04);
+}
+
+.chk-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-2);
+}
+
+.chk-id {
+  font-size: var(--text-2xs);
+  font-family: var(--font-mono);
+  color: var(--cyan);
+}
+
+.chk-name {
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.chk-desc {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  line-height: var(--leading-normal);
+  margin-bottom: var(--space-3);
+}
+
+.chk-bar-wrapper {
+  margin-bottom: var(--space-3);
+}
+
+.chk-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-700);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.chk-bar-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease-out;
+}
+
+.chk-stat-breakdown {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--glass-border);
+  padding-top: var(--space-2);
+}
+
+/* Heatmap Section */
+.compliance-heatmap-section {
+  background: var(--surface-800);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+
+.heatmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.heatmap-legend {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.legend-chip {
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+}
+
+.legend-safe {
+  background: var(--status-safe-bg);
+  color: var(--status-safe);
+}
+
+.legend-warning {
+  background: var(--status-warning-bg);
+  color: var(--status-warning);
+}
+
+.legend-critical {
+  background: var(--status-critical-bg);
+  color: var(--status-critical);
+}
+
+.heatmap-table-container {
+  overflow-x: auto;
+}
+
+.heatmap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+  text-align: left;
+}
+
+.heatmap-table th {
+  padding: var(--space-3);
+  color: var(--text-muted);
+  font-weight: var(--weight-semibold);
+  border-bottom: 1px solid var(--glass-border);
+  white-space: nowrap;
+}
+
+.heatmap-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.heat-pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  text-align: center;
+  min-width: 50px;
+}
+
+.heat-safe {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--status-safe);
+}
+
+.heat-warn {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--status-warning);
+}
+
+.heat-crit {
+  background: rgba(244, 114, 114, 0.12);
+  color: var(--status-critical);
+}

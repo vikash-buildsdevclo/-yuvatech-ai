@@ -1,0 +1,220 @@
+/* MPIntelligence CSS */
+.mp-directory-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.mp-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mp-search-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mp-search-row .search-bar {
+  max-width: none;
+  flex: 1;
+}
+
+.mp-count-summary-bar {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  padding: 0 var(--space-2);
+}
+
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-5);
+}
+
+/* MP Card */
+.mp-card {
+  background: var(--surface-850);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  transition: var(--transition-all);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-sm);
+}
+
+.mp-card:hover {
+  border-color: var(--accent-purple-300);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface-800);
+}
+
+.mp-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.mp-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent-purple), var(--cyan));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px var(--accent-purple-glow);
+}
+
+.mp-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mp-name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.perf-badge {
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+}
+
+.perf-badge.high {
+  background: var(--status-safe-bg);
+  color: var(--status-safe);
+  border: 1px solid var(--status-safe-border);
+}
+
+.perf-badge.med {
+  background: rgba(34, 211, 238, 0.1);
+  color: var(--cyan);
+}
+
+.mp-constituency {
+  font-size: 11px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mp-house-tag {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.mp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+.mp-stat-box {
+  background: var(--surface-800);
+  border: 1px solid var(--glass-border);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-stat-label {
+  font-size: 9px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.mp-stat-value {
+  font-size: 12px;
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.mp-progress-row {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+.util-val {
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+.mp-progress-bar {
+  height: 5px;
+  background: var(--surface-700);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.mp-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.mp-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  font-size: 11px;
+}
+
+.mp-pending-tag {
+  color: var(--status-warning);
+}
+
+.mp-inspect-link {
+  color: var(--accent-purple-300);
+  font-weight: var(--weight-semibold);
+}
+
+@media (max-width: 640px) {
+  .mp-search-row {
+    flex-direction: column;
+  }
+}
